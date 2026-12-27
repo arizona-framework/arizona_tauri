@@ -96,6 +96,10 @@ out of the box. Replace it with your own branding -- `npm run tauri icon
 path/to/icon.png` regenerates the full multi-resolution set used by `tauri build`
 installers.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [Apache License 2.0](LICENSE.md).
