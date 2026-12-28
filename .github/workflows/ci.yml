@@ -63,8 +63,7 @@ jobs:
             librsvg2-dev
 
       # The dependency tree is large (tauri pulls in the whole gtk/webkit stack),
-      # so cache the registry and the build directory. Keyed on Cargo.toml since
-      # no lockfile is committed for this shell.
+      # so cache the registry and the build directory. Keyed on Cargo.lock.
       - name: Cache cargo registry and target
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -74,7 +73,7 @@ jobs:
             src-tauri/target
           key: >-
             tauri-cargo-${{ runner.os }}-${{ hashFiles(
-              'src-tauri/Cargo.toml', '.tool-versions') }}
+              'src-tauri/Cargo.lock', '.tool-versions') }}
           restore-keys: |
             tauri-cargo-${{ runner.os }}-
 

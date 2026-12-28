@@ -9,16 +9,16 @@ ARIZONA_DIR ?= _arizona
 
 # Bundle the app. Needs app icons (`npm run tauri icon <path>`).
 build:
-	npm install && npm run build
+	npm ci && npm run build
 
 # Compile the shell and run its Rust unit tests (no display needed).
 test:
-	cd src-tauri && cargo test
+	cd src-tauri && cargo test --locked
 
 # The shell in dev mode (devtools on), loading ARIZONA_URL (default
 # http://localhost:4040/os, served by `make server`).
 dev:
-	npm install && npm run dev
+	npm ci && npm run dev
 
 # Clone the pinned arizona release and install its JS deps (the e2e server
 # builds the Vite bundle).
